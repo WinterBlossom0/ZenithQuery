@@ -1,0 +1,92 @@
+[
+  {
+    "query": "A 67-year-old patient with HFrEF (LVEF 28%), CKD stage 3b (eGFR 32), and type 2 diabetes is on metformin, lisinopril, and carvedilol. Should an SGLT2 inhibitor be added given the renal function, and which specific agent has the strongest evidence for combined cardiac and renal protection?",
+    "category": "multi-comorbidity-drug-selection",
+    "difficulty": "hard",
+    "edge_case": true
+  },
+  {
+    "query": "What is the evidence for continuing vs discontinuing anticoagulation in a patient with non-valvular atrial fibrillation who develops a large intracranial hemorrhage? Include timing considerations for resumption.",
+    "category": "risk-benefit-tradeoff",
+    "difficulty": "hard",
+    "edge_case": true
+  },
+  {
+    "query": "Compare the mechanisms and clinical outcomes of PD-1 inhibitors (nivolumab, pembrolizumab) vs PD-L1 inhibitors (atezolizumab, durvalumab) in non-small cell lung cancer with PD-L1 expression <1%.",
+    "category": "comparative-therapeutics",
+    "difficulty": "hard",
+    "edge_case": true
+  },
+  {
+    "query": "A patient on dual antiplatelet therapy after recent PCI develops acute upper GI bleeding. Outline the evidence-based approach for managing antiplatelet therapy during active bleeding while minimizing stent thrombosis risk.",
+    "category": "acute-conflict-management",
+    "difficulty": "expert",
+    "edge_case": true
+  },
+  {
+    "query": "What are the differences in hepatotoxicity profiles between TNF-alpha inhibitors and JAK inhibitors in rheumatoid arthritis patients with pre-existing NAFLD?",
+    "category": "drug-safety-niche",
+    "difficulty": "hard",
+    "edge_case": true
+  },
+  {
+    "query": "Describe the paradoxical worsening phenomenon in tuberculosis patients starting antiretroviral therapy (immune reconstitution inflammatory syndrome). How does this affect treatment decisions in TB-HIV co-infection?",
+    "category": "paradoxical-response",
+    "difficulty": "hard",
+    "edge_case": true
+  },
+  {
+    "query": "What is the current evidence regarding the interaction between metformin and contrast media in patients undergoing coronary angiography? Has the traditional 48-hour withholding guideline been revised?",
+    "category": "guideline-evolution",
+    "difficulty": "moderate",
+    "edge_case": true
+  },
+  {
+    "query": "A 45-year-old woman with treatment-resistant depression has failed 3 SSRIs, 2 SNRIs, and augmentation with aripiprazole. What does the evidence say about esketamine nasal spray vs electroconvulsive therapy vs psilocybin-assisted therapy?",
+    "category": "treatment-resistance",
+    "difficulty": "expert",
+    "edge_case": true
+  },
+  {
+    "query": "In pediatric patients with steroid-dependent nephrotic syndrome, what is the evidence for rituximab vs calcineurin inhibitors for steroid-sparing? Include long-term immunosuppression risks.",
+    "category": "pediatric-complex",
+    "difficulty": "expert",
+    "edge_case": true
+  },
+  {
+    "query": "How does the nocebo effect influence statin discontinuation rates and what strategies have been shown to reduce statin intolerance in clinical trials?",
+    "category": "behavioral-pharmacology",
+    "difficulty": "moderate",
+    "edge_case": true
+  },
+  {
+    "query": "What are the latest findings on gut microbiome alterations in patients with Clostridioides difficile infection, and how effective is fecal microbiota transplantation compared to fidaxomicin for recurrent episodes?",
+    "category": "microbiome-therapeutics",
+    "difficulty": "hard",
+    "edge_case": false
+  },
+  {
+    "query": "Explain the evidence for and against prophylactic cranial irradiation in limited-stage small cell lung cancer in the era of immunotherapy and MRI surveillance.",
+    "category": "practice-changing",
+    "difficulty": "expert",
+    "edge_case": true
+  },
+  {
+    "query": "What are the cardiovascular safety signals associated with GLP-1 receptor agonists in patients with established atherosclerotic cardiovascular disease? Differentiate between semaglutide, liraglutide, and dulaglutide.",
+    "category": "drug-differentiation",
+    "difficulty": "moderate",
+    "edge_case": false
+  },
+  {
+    "query": "How should anticoagulation be managed in a morbidly obese patient (BMI 55) with pulmonary embolism when DOACs have limited pharmacokinetic data above BMI 40?",
+    "category": "pharmacokinetic-edge-case",
+    "difficulty": "expert",
+    "edge_case": true
+  },
+  {
+    "query": "What is the evidence for early palliative care integration in stage IV pancreatic cancer on overall survival, quality of life, and healthcare utilization?",
+    "category": "palliative-integration",
+    "difficulty": "moderate",
+    "edge_case": false
+  }
+]

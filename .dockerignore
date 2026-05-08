@@ -1,0 +1,13 @@
+.env
+.git
+.next
+__pycache__
+*.pyc
+*.log
+frontend/.next
+frontend/node_modules
+node_modules
+checkpoints/*.pt
+checkpoints/*.bin
+checkpoints/*.safetensors
+

@@ -1,0 +1,64 @@
+# ─── DiagnosticRAG Docker Compose ─────────────────────────────────────────────
+# Production deployment with GPU support for non-gated MoE GGUF inference
+#
+# Usage:
+#   docker compose up --build
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up  (development)
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.backend
+    environment:
+      - LLM_MODEL_PROFILE=${LLM_MODEL_PROFILE:-Qwen3-4B-Instruct}
+      - LLM_MODEL_PATH=/app/models
+      - LLM_MODEL_HF_ID=${LLM_MODEL_HF_ID:-Qwen/Qwen3-4B}
+      - LLM_MODEL_GGUF_FILENAME=${LLM_MODEL_GGUF_FILENAME:-}
+      - EMBEDDING_MODEL=${EMBEDDING_MODEL:-NeuML/pubmedbert-base-embeddings}
+      - TURBO_QUANT_BITS=${TURBO_QUANT_BITS:-3.5}
+      - TURBO_QUANT_ENABLED=${TURBO_QUANT_ENABLED:-true}
+      - GPU_LAYERS=${GPU_LAYERS:--1}
+      - CONTEXT_LENGTH=${CONTEXT_LENGTH:-32768}
+      - DEFAULT_TOP_K=${DEFAULT_TOP_K:-20}
+      - EPISODIC_TOP_K=${EPISODIC_TOP_K:-3}
+      - HF_TOKEN=${HF_TOKEN:-}
+      - CORS_ORIGINS=http://localhost:5173,http://frontend:5173
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/app/models:ro              # GGUF weights (read-only)
+      - ./data:/app/data                     # Corpus, sessions DB, indexes
+      - ./checkpoints:/app/checkpoints       # Model checkpoints
+      - huggingface_cache:/root/.cache/huggingface  # HF model cache
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s  # Models take time to load
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: ../docker/Dockerfile.frontend
+    environment:
+      - NEXT_PUBLIC_BACKEND_URL=http://localhost:8000
+    ports:
+      - "5173:5173"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  huggingface_cache:
+    driver: local
